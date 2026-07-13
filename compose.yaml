@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./src/main/resources/setup-ticket-tracking-system.sql:/docker-entrypoint-initdb.d/setup-ticket-tracking-system.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U dev -d mydb" ]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://ep-wandering-fog-as00e389-pooler.c-4.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+      DB_USERNAME: dev
+      DB_PASSWORD: dev
+      RESEND_API_KEY: dummy-key
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+
