@@ -21,7 +21,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      DB_URL: jdbc:postgresql://db:5432/mydb
+      DB_URL: jdbc:postgresql://ep-wandering-fog-as00e389-pooler.c-4.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
       DB_USERNAME: dev
       DB_PASSWORD: dev
       RESEND_API_KEY: dummy-key
@@ -31,3 +31,4 @@ services:
 
 volumes:
   db-data:
+
